@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>حصن المسلم</title>
+    
+    <!-- App Icons -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2884/2884632.png">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2884/2884632.png">
+    
+    <!-- Meta Tags -->
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Digital Font for Sibha -->
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* General Reset */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: pan-y;
+            overflow: hidden;
+            overscroll-behavior: none;
+            user-select: none;
+        }
+
+        /* Typography */
+        .dua-text {
+            font-family: 'Amiri', serif;
+            line-height: 2.6; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+        
+        .digital-font {
+            font-family: 'Chakra Petch', sans-serif;
+        }
+        
+        .long-text {
+            font-size: 1.25rem; 
+            line-height: 2.2;
+        }
+
+        /* Glass Cards */
+        .glass-menu-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+        }
+        .glass-menu-item:active {
+            transform: scale(0.96);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modern-glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        /* Custom Scrollbar */
+        .clean-scroll::-webkit-scrollbar {
+            width: 3px;
+        }
+        .clean-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .clean-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+        }
+
+        /* Animations */
+        .slide-in-right { animation: slideInRight 0.3s ease-out forwards; }
+        .slide-in-left { animation: slideInLeft 0.3s ease-out forwards; }
+        
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        
+        .fade-in { animation: fadeIn 0.3s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Toast */
+        #toast {
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+            bottom: 30px;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 60px;
+        }
+        
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+        .pt-safe { padding-top: env(safe-area-inset-top, 20px); }
+
+        /* Progress Bar */
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.15s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        /* Grid Layout */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            height: 100%;
+            align-content: start;
+        }
+
+        /* Sibha Button Effect */
+        .sibha-btn {
+            box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.1s;
+        }
+        .sibha-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Dhikr Selection Modal */
+        #dhikr-selector {
+            transition: transform 0.3s ease-in-out;
+            transform: translateY(100%);
+        }
+        #dhikr-selector.open {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white h-[100dvh] w-screen relative overflow-hidden">
+
+    <!-- Background Layer -->
+    <div id="bg-layer" class="fixed inset-0 z-0 bg-cover bg-center transition-all duration-700 transform scale-105" 
+         style="background-image: url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?q=80&w=2070&auto=format&fit=crop');">
+    </div>
+    <div class="fixed inset-0 z-0 bg-gradient-to-b from-black/60 via-black/30 to-black/80 pointer-events-none"></div>
+
+    <!-- Main Layout -->
+    <main class="relative z-10 h-full flex flex-col pt-safe pb-safe px-4 md:px-6 overflow-hidden">
+        
+        <!-- Header -->
+        <header class="flex justify-between items-center py-4 flex-shrink-0">
+            <div class="flex items-center gap-3">
+                <!-- Back Button -->
+                <button id="back-btn" onclick="goHome()" class="hidden p-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md transition border border-white/10 active:scale-90">
+                    <i data-lucide="arrow-right" class="w-6 h-6 text-white"></i>
+                </button>
+                
+                <div>
+                    <h1 id="app-title" class="text-2xl font-bold font-amiri text-amber-50 drop-shadow-md">حصن المسلم</h1>
+                    <p id="app-subtitle" class="text-white/60 text-xs">أذكار الكتاب والسنة</p>
+                </div>
+            </div>
+            
+            <div class="flex gap-2">
+                <button onclick="toggleFullScreen()" class="p-2.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md transition border border-white/10 active:scale-95" title="توسيع الشاشة">
+                    <i id="fullscreen-icon" data-lucide="expand" class="w-5 h-5 text-white/90"></i>
+                </button>
+                <button onclick="changeBackground()" class="p-2.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md transition border border-white/10 active:scale-95" title="خلفية جديدة">
+                    <i data-lucide="image" class="w-5 h-5 text-white/90"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- View 1: Categories Menu (Home) -->
+        <div id="home-view" class="flex-1 overflow-y-auto clean-scroll pb-2 fade-in">
+            <div class="menu-grid pb-14">
+                
+                <!-- Sibha -->
+                <div onclick="openSibha()" class="glass-menu-item rounded-2xl p-4 flex flex-col items-center justify-center gap-3 col-span-2 cursor-pointer bg-amber-500/10 border-amber-500/30 ring-1 ring-amber-500/20">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-amber-500/20 p-2 rounded-full">
+                            <i data-lucide="circle-dot" class="w-6 h-6 text-amber-300"></i>
+                        </div>
+                        <span class="font-bold text-lg text-amber-50">السبحة الإلكترونية</span>
+                    </div>
+                </div>
+
+                <!-- Post Prayer -->
+                <div onclick="openCategory('post_prayer')" class="glass-menu-item rounded-2xl p-3 flex flex-col items-center justify-center gap-2 col-span-2 cursor-pointer bg-emerald-500/10 border-emerald-500/30">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="users" class="w-6 h-6 text-emerald-300"></i>
+                        <span class="font-bold text-lg text-emerald-50">أذكار بعد الصلاة</span>
+                    </div>
+                </div>
+
+                <!-- Morning -->
+                <div onclick="openCategory('morning')" class="glass-menu-item rounded-2xl p-3 flex flex-col items-center justify-center gap-2 aspect-[4/3] cursor-pointer">
+                    <i data-lucide="sun" class="w-7 h-7 text-amber-300"></i>
+                    <span class="font-bold text-sm text-amber-50">الصباح</span>
+                </div>
+                
+                <!-- Evening -->
+                <div onclick="openCategory('evening')" class="glass-menu-item rounded-2xl p-3 flex flex-col items-center justify-center gap-2 aspect-[4/3] cursor-pointer">
+                    <i data-lucide="moon" class="w-7 h-7 text-indigo-300"></i>
+                    <span class="font-bold text-sm text-indigo-50">المساء</span>
+                </div>
+
+                <!-- Sleep -->
+                <div onclick="openCategory('sleep')" class="glass-menu-item rounded-2xl p-3 flex flex-col items-center justify-center gap-2 aspect-[4/3] cursor-pointer">
+                    <i data-lucide="bed" class="w-7 h-7 text-purple-300"></i>
+                    <span class="font-bold text-sm text-purple-50">النوم</span>
+                </div>
+
+                <!-- Waking Up -->
+                <div onclick="openCategory('waking_up')" class="glass-menu-item rounded-2xl p-3 flex flex-col items-center justify-center gap-2 aspect-[4/3] cursor-pointer">
+                    <i data-lucide="sunrise" class="w-7 h-7 text-orange-300"></i>
+                    <span class="font-bold text-sm text-orange-50">الاستيقاظ</span>
+                </div>
+
+                <!-- Prayer & Mosque -->
+                <div onclick="openCategory('mosque')" class="glass-menu-item rounded-2xl p-3 flex flex-col items-center justify-center gap-2 aspect-[4/3] cursor-pointer">
+                    <i data-lucide="building-2" class="w-7 h-7 text-emerald-300"></i>
+                    <span class="font-bold text-sm text-emerald-50">المسجد</span>
+                </div>
+
+                <!-- Food -->
+                <div onclick="openCategory('food')" class="glass-menu-item rounded-2xl p-3 flex flex-col items-center justify-center gap-2 aspect-[4/3] cursor-pointer">
+                    <i data-lucide="utensils" class="w-7 h-7 text-rose-300"></i>
+                    <span class="font-bold text-sm text-rose-50">الطعام</span>
+                </div>
+
+                <!-- Home -->
+                <div onclick="openCategory('home')" class="glass-menu-item rounded-2xl p-3 flex flex-col items-center justify-center gap-2 aspect-[4/3] cursor-pointer">
+                    <i data-lucide="home" class="w-7 h-7 text-blue-300"></i>
+                    <span class="font-bold text-sm text-blue-50">المنزل</span>
+                </div>
+
+                <!-- Travel -->
+                <div onclick="openCategory('travel')" class="glass-menu-item rounded-2xl p-3 flex flex-col items-center justify-center gap-2 aspect-[4/3] cursor-pointer">
+                    <i data-lucide="plane" class="w-7 h-7 text-cyan-300"></i>
+                    <span class="font-bold text-sm text-cyan-50">السفر</span>
+                </div>
+
+                <!-- Worry & Debt -->
+                <div onclick="openCategory('worry')" class="glass-menu-item rounded-2xl p-4 flex flex-col items-center justify-center gap-3 col-span-2 cursor-pointer bg-white/10">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="heart-handshake" class="w-6 h-6 text-white/80"></i>
+                        <span class="font-bold text-base text-white/90">الفرج وقضاء الدين</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 2: Dhikr Card -->
+        <div id="dhikr-view" class="hidden flex-1 flex-col min-h-0 relative mb-4">
+            
+            <!-- Glass Card -->
+            <div id="swipe-area" class="modern-glass w-full h-full rounded-[2rem] flex flex-col overflow-hidden relative transition-all duration-300 slide-in-left">
+                
+                <!-- Card Header -->
+                <div class="px-5 py-4 flex justify-between items-center border-b border-white/10 bg-black/10 flex-shrink-0">
+                    <div class="flex items-center gap-2">
+                        <span id="card-counter" class="text-white/80 font-mono font-bold text-sm bg-black/20 px-3 py-1 rounded-full">
+                            <!-- 1 / 10 -->
+                        </span>
+                        <span id="current-cat-name" class="text-amber-200/70 text-xs font-bold truncate max-w-[150px]"></span>
+                    </div>
+                    
+                    <button onclick="copyCurrentDua()" class="text-white/60 hover:text-white transition active:scale-90" title="نسخ">
+                        <i id="copy-icon" data-lucide="copy" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Card Body -->
+                <div class="flex-1 overflow-y-auto clean-scroll p-4 md:p-6 flex flex-col relative">
+                    <div id="dua-container" class="w-full max-w-2xl mx-auto flex flex-col items-center min-h-min my-auto">
+                        <p id="dua-text" class="dua-text text-xl md:text-2xl lg:text-3xl text-white text-center font-medium select-text dir-rtl px-1 py-2 leading-loose" style="direction: rtl;">
+                            <!-- Dua Text -->
+                        </p>
+                        
+                        <div class="mt-6 text-center w-full bg-black/10 rounded-xl p-3 backdrop-blur-sm">
+                            <p id="dua-source" class="text-amber-400 text-xs md:text-sm font-bold mb-1"></p>
+                            <p id="dua-note" class="text-white/70 text-[11px] font-light leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Footer (Interactive Counter) -->
+                <div onclick="incrementCounter()" class="cursor-pointer bg-black/30 backdrop-blur-md border-t border-white/5 h-24 flex items-center justify-between px-6 flex-shrink-0 active:bg-black/40 transition select-none">
+                    
+                    <div class="flex flex-col">
+                        <span class="text-white/50 text-xs mb-1">اضغط للعد</span>
+                        <div class="flex items-end gap-1">
+                            <span id="current-count" class="text-4xl font-bold text-amber-400 font-mono">0</span>
+                            <span class="text-white/40 text-lg mb-1">/</span>
+                            <span id="target-count" class="text-white/40 text-lg mb-1">3</span>
+                        </div>
+                    </div>
+
+                    <!-- Circular Progress -->
+                    <div class="relative w-16 h-16">
+                        <svg class="w-full h-full" viewBox="0 0 100 100">
+                            <circle class="text-white/10 stroke-current" stroke-width="8" cx="50" cy="50" r="40" fill="transparent"></circle>
+                            <circle id="progress-ring" class="text-amber-500 progress-ring__circle stroke-current" stroke-width="8" stroke-linecap="round" cx="50" cy="50" r="40" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i id="fingerprint-icon" data-lucide="fingerprint" class="w-8 h-8 text-white/30"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-2 text-white/40 text-[10px] flex justify-between px-4">
+                <span>اسحب لليمين للتالي <i data-lucide="arrow-right" class="w-3 h-3 inline"></i></span>
+                <span><i data-lucide="arrow-left" class="w-3 h-3 inline"></i> اسحب لليسار للسابق</span>
+            </div>
+        </div>
+
+        <!-- View 3: Sibha View -->
+        <div id="sibha-view" class="hidden flex-1 flex-col min-h-0 relative mb-4">
+            <div class="modern-glass w-full h-full rounded-[2rem] flex flex-col items-center justify-between p-6 relative overflow-hidden transition-all duration-300 slide-in-left">
+                
+                <!-- Sibha Header -->
+                <div class="w-full flex justify-between items-center border-b border-white/10 pb-4">
+                    <span class="text-amber-300 font-bold text-lg">السبحة الإلكترونية</span>
+                    <div class="flex gap-2">
+                        <button onclick="toggleDhikrSelector()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition active:scale-90" title="قائمة الأذكار">
+                            <i data-lucide="list" class="w-5 h-5 text-white/80"></i>
+                        </button>
+                        <button onclick="resetSibha()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition active:scale-90" title="تصفير">
+                            <i data-lucide="rotate-ccw" class="w-5 h-5 text-white/80"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selected Dhikr Name -->
+                <div class="w-full text-center mt-4 px-2">
+                    <p id="selected-sibha-dhikr" class="text-xl md:text-2xl text-white font-amiri font-bold drop-shadow-md">أستغفر الله العظيم</p>
+                </div>
+
+                <!-- Main Display & Button -->
+                <div class="flex-1 flex flex-col items-center justify-center w-full gap-6">
+                    
+                    <!-- Digital Display -->
+                    <div class="bg-black/40 rounded-2xl px-10 py-6 border border-amber-500/20 shadow-inner w-full max-w-xs text-center backdrop-blur-md">
+                        <span id="sibha-display" class="digital-font text-6xl md:text-8xl font-bold text-amber-300 drop-shadow-[0_0_10px_rgba(252,211,77,0.5)] tracking-widest">0</span>
+                    </div>
+
+                    <!-- Big Touch Button -->
+                    <button onclick="tapSibha()" class="sibha-btn w-56 h-56 md:w-64 md:h-64 rounded-full bg-gradient-to-br from-amber-600/30 to-amber-900/50 border-[6px] border-amber-500/30 flex items-center justify-center shadow-2xl backdrop-blur-sm relative group outline-none select-none -webkit-tap-highlight-color-transparent">
+                        <div class="absolute inset-2 rounded-full border border-amber-500/20"></div>
+                        <div class="flex flex-col items-center gap-2">
+                            <i data-lucide="fingerprint" class="w-16 h-16 text-amber-200/50 group-hover:text-amber-200/80 transition transform group-active:scale-90"></i>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Footer Info -->
+                <div class="text-center text-white/40 text-xs">
+                    <p>اهتزاز قوي كل 100 • اختر الذكر من القائمة</p>
+                </div>
+
+                <!-- Dhikr Selection Sheet (Overlay) -->
+                <div id="dhikr-selector" class="absolute inset-x-0 bottom-0 bg-slate-900/95 backdrop-blur-xl border-t border-white/10 rounded-t-[2rem] p-6 z-50 flex flex-col max-h-[70%]">
+                    <div class="w-12 h-1 bg-white/20 rounded-full mx-auto mb-6 flex-shrink-0"></div>
+                    <h3 class="text-center text-white font-bold mb-4 font-amiri text-lg">اختر الذكر</h3>
+                    
+                    <div class="flex-1 overflow-y-auto clean-scroll space-y-3 pb-safe">
+                        <!-- Items will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-900/95 text-white backdrop-blur-md border border-white/10 shadow-2xl flex items-center gap-3 min-w-[180px] justify-center pointer-events-none">
+        <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+        <span class="text-sm font-medium">تم النسخ</span>
+    </div>
+
+    <script>
+        // Database of Adhkar (COMPLETE TEXTS)
+        const database = {
+            morning: [
+                { text: "أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ، بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم ﴿اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾", count: 1, source: "البخاري", note: "أجير من الجن حتى يمسي" },
+                { text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾. بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾. بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَهِ النَّاسِ، مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَ النَّاسِ﴾", count: 3, source: "أبو داود والترمذي", note: "تكفيك من كل شيء" },
+                { text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ لا إِلَهَ إِلا اللَّهُ، وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", count: 1, source: "مسلم", note: "" },
+                { text: "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ", count: 1, source: "الترمذي", note: "" },
+                { text: "اللَّهُمَّ أَنْتَ رَبِّي لا إِلَهَ إِلا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لا يَغْفِرُ الذُّنُوبَ إِلا أَنْتَ", count: 1, source: "البخاري", note: "من مات من يومه دخل الجنة" },
+                { text: "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللهُ لا إِلَهَ إِلا أَنْتَ وَحْدَكَ لا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ", count: 4, source: "أبو داود", note: "من قالها أعتقه الله من النار" },
+                { text: "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ", count: 1, source: "أبو داود", note: "أدى شكر يومه" },
+                { text: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لا إِلَهَ إِلا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لا إِلَهَ إِلا أَنْتَ", count: 3, source: "أبو داود", note: "" },
+                { text: "حَسْبِيَ اللَّهُ لا إِلَهَ إِلا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", count: 7, source: "أبو داود", note: "كفاه الله ما أهمه" },
+                { text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي", count: 1, source: "أبو داود وابن ماجه", note: "" },
+                { text: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالأَرْضِ رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لا إِلَهَ إِلا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ", count: 1, source: "الترمذي", note: "" },
+                { text: "بِسْمِ اللَّهِ الَّذِي لا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", count: 3, source: "الترمذي", note: "لم يضره شيء" },
+                { text: "رَضِيتُ بِاللَّهِ رَبّاً، وَبِالإِسْلامِ دِيناً، وَبِمُحَمَّدٍ ﷺ نَبِيّاً", count: 3, source: "أبو داود", note: "كان حقاً على الله أن يرضيه" },
+                { text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ", count: 1, source: "الحاكم", note: "" },
+                { text: "أَصْبَحْنَا عَلَى فِطْرَةِ الإِسْلامِ، وَعَلَى كَلِمَةِ الإِخْلاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشْرِكِينَ", count: 1, source: "أحمد", note: "" },
+                { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", count: 100, source: "مسلم", note: "لم يأت أحد بأفضل مما جاء به" },
+                { text: "لا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", count: 100, source: "البخاري ومسلم", note: "حرز من الشيطان يومه" },
+                { text: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", count: 100, source: "البخاري", note: "" },
+                { text: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ", count: 10, source: "الطبراني", note: "أدركته شفاعتي" }
+            ],
+            evening: [
+                { text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ لا إِلَهَ إِلا اللَّهُ، وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", count: 1, source: "مسلم", note: "" },
+                { text: "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ", count: 1, source: "الترمذي", note: "" },
+                { text: "اللَّهُمَّ أَنْتَ رَبِّي لا إِلَهَ إِلا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لا يَغْفِرُ الذُّنُوبَ إِلا أَنْتَ", count: 1, source: "البخاري", note: "سيد الاستغفار" },
+                { text: "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللهُ لا إِلَهَ إِلا أَنْتَ وَحْدَكَ لا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ", count: 4, source: "أبو داود", note: "" },
+                { text: "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ", count: 1, source: "أبو داود", note: "" },
+                { text: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لا إِلَهَ إِلا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لا إِلَهَ إِلا أَنْتَ", count: 3, source: "أبو داود", note: "" },
+                { text: "حَسْبِيَ اللَّهُ لا إِلَهَ إِلا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", count: 7, source: "أبو داود", note: "" },
+                { text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي", count: 1, source: "ابن ماجه", note: "" },
+                { text: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالأَرْضِ رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لا إِلَهَ إِلا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ", count: 1, source: "الترمذي", note: "" },
+                { text: "بِسْمِ اللَّهِ الَّذِي لا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", count: 3, source: "الترمذي", note: "" },
+                { text: "رَضِيتُ بِاللَّهِ رَبّاً، وَبِالإِسْلامِ دِيناً، وَبِمُحَمَّدٍ ﷺ نَبِيّاً", count: 3, source: "أبو داود", note: "" },
+                { text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ", count: 1, source: "الحاكم", note: "" },
+                { text: "أَمْسَيْنَا عَلَى فِطْرَةِ الإِسْلامِ، وَعَلَى كَلِمَةِ الإِخْلاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشْرِكِينَ", count: 1, source: "أحمد", note: "" },
+                { text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", count: 3, source: "مسلم", note: "لم تضره حمة تلك الليلة" },
+                { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", count: 100, source: "مسلم", note: "" },
+                { text: "لا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", count: 10, source: "النسائي", note: "" },
+                { text: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", count: 100, source: "البخاري", note: "" },
+                { text: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ", count: 10, source: "الطبراني", note: "" }
+            ],
+            post_prayer: [
+                { text: "أَسْتَغْفِرُ اللَّهَ (ثَلاثاً) اللَّهُمَّ أَنْتَ السَّلامُ، وَمِنْكَ السَّلامُ، تَبَارَكْتَ يَا ذَا الْجَلالِ وَالإِكْرَامِ", count: 1, source: "مسلم", note: "" },
+                { text: "لا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لا مَانِعَ لِمَا أَعْطَيْتَ، وَلا مُعْطِيَ لِمَا مَنَعْتَ، وَلا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ", count: 1, source: "البخاري ومسلم", note: "" },
+                { text: "لا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لا حَوْلَ وَلا قُوَّةَ إِلا بِاللَّهِ، لا إِلَهَ إِلا اللَّهُ، وَلا نَعْبُدُ إِلا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لا إِلَهَ إِلا اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُونَ", count: 1, source: "مسلم", note: "" },
+                { text: "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين)، لا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", count: 1, source: "مسلم", note: "تمام المائة" },
+                { text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾. بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾. بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَهِ النَّاسِ، مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَ النَّاسِ﴾", count: 3, source: "أبو داود", note: "بعد كل صلاة (والمغرب والفجر 3 مرات)" },
+                { text: "اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ", count: 1, source: "النسائي", note: "دبر كل صلاة" },
+                { text: "لا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", count: 10, source: "الترمذي", note: "بعد المغرب والفجر" },
+                { text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً", count: 1, source: "ابن ماجه", note: "بعد السلام من صلاة الفجر" }
+            ],
+            worry: [
+                { text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ", count: 1, source: "رواه البخاري", note: "من قالها أذهب الله همه وقضى دينه" },
+                { text: "اللهم ربّ السموات، وربّ الأرض، وربّ العرش العظيم، ربنا وربّ كل شيء، فالق الحب والنوى، ومنزل التوراة والإنجيل والفرقان، أعوذ بك من شرِّ كل ذي شرٍّ أنت آخذٌ بناصيته، أنت الأول فليس قبلك شيء، وأنت الآخر فليس بعدك شيء، وأنت الظاهر فليس فوقك شيء، وأنت الباطن فليس دونك شيء، اقضِ عنَّا الدَّيْنَ وأغننا من الفقر", count: 1, source: "رواه مسلم", note: "كان النبي ﷺ يأمر به عند النوم" },
+                { text: "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ", count: 1, source: "رواه الترمذي", note: "لقضاء الدين ولو كان مثل الجبل" },
+                { text: "اللَّهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَنْ تَشَاءُ، وَتَنْزِعُ الْمُلْكَ مِمَّنْ تَشَاءُ، وَتُعِزُّ مَنْ تَشَاءُ، وَتُذِلُّ مَنْ تَشَاءُ، بِيَدِكَ الْخَيْرُ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، تَوَلِجُ اللَّيْلَ فِي النَّهَارِ، وَتُوَلِجُ النَّهَارَ فِي اللَّيْلِ، وَتُخْرِجُ الْحَيَّ مِنَ الْمَيِّتِ، وَتُخْرِجُ الْمَيِّتَ مِنَ الْحَيِّ، وَتَرْزُقُ مَنْ تَشَاءُ بِغَيْرِ حِسَابٍ، رَحْمَنَ الدُّنْيَا وَالْآخِرَةِ وَرَحِيمَهُمَا، تُعْطِي مِنْهُمَا مَنْ تَشَاءُ وَتَمْنَعُ مِنْهُمَا مَنْ تَشَاءُ، ارْحَمْنِي رَحْمَةً تُغْنِينِي بِهَا عَنْ رَحْمَةِ مَنْ سِوَاكَ", count: 1, source: "رواه الطبراني", note: "اسم الله الأعظم لقضاء الديون" },
+                { text: "اللَّهُمَّ فَارِجَ الْهَمِّ، كَاشِفَ الْغَمِّ، مُجِيبَ دَعْوَةِ الْمُضْطَرِّينَ، رَحْمَنَ الدُّنْيَا وَالْآخِرَةِ وَرَحِيمَهُمَا، أَنْتَ تَرْحَمُنِي، فَارْحَمْنِي بِرَحْمَةٍ تُغْنِينِي بِهَا عَنْ رَحْمَةِ مَنْ سِوَاكَ", count: 1, source: "المستدرك للحاكم", note: "توسل برحمة الله" },
+                { text: "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ", count: 1, source: "متفق عليه", note: "دعاء الكرب العظيم" },
+                { text: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", count: 1, source: "رواه الترمذي", note: "دعاء ذي النون - لا يرد" },
+                { text: "اللهمَّ إنَّي أعوذُ بك من زوالِ نعمَتِك ، و تَحَوُّلِ عافيَتِك ، و فجْأةِ نقمتِك ، و جميعِ سَخَطِك", count: 1, source: "رواه مسلم", note: "للحفظ من المصائب" },
+                { text: "اللهمَّ أصبَحتُ مِنك في نِعمةٍ وعافيةٍ وسِترٍ، فأتِمَّ نِعمَتَك عَلَيَّ وعافيَتَك وسِترَك في الدُّنيا والآخِرةِ", count: 3, source: "الأذكار للنووي", note: "شكر النعمة" },
+                { text: "اللَّهُمَّ إِنِّي عَبْدُكَ، وَابْنُ عَبْدِكَ، وَابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ، أَوْ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الْغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلَاءَ حُزْنِي، وَذَهَابَ هَمِّي", count: 1, source: "رواه أحمد", note: "لتبديل الحزن فرحاً" },
+                { text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ", count: 1, source: "رواه النسائي", note: "دعاء الاستغاثة" },
+                { text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَسَاوِسِ الصَّدْرِ، وَشَتَاتِ الْأَمْرِ، وَعَذَابِ الْقَبْرِ", count: 1, source: "دعاء مأثور", note: "من شتات الأمر" },
+                { text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", count: 1, source: "سورة البقرة", note: "أجمع الدعاء" }
+            ],
+            sleep: [
+                { text: "بِاسْمِكَ رَبِّـي وَضَعْـتُ جَنْـبي، وَبِكَ أَرْفَعُـه، فَإِن أَمْسَـكْتَ نَفْسـي فارْحَـمْها، وَإِنْ أَرْسَلْتَـها فاحْفَظْـها، بِمَا تَحْفَـظُ بِه عِبادَكَ الصّـالِحـين", count: 1, source: "متفق عليه", note: "" },
+                { text: "اللّهُـمَّ إِنَّـكَ خَلَـقْتَ نَفْسـي وَأَنْـتَ تَوَفّـاهـا لَكَ ممَـاتـها وَمَحْـياها، إِنْ أَحْيَيْـتَها فاحْفَظْـها، وَإِنْ أَمَتَّـها فاغْفِـرْ لَـها. اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ", count: 1, source: "مسلم", note: "" },
+                { text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", count: 1, source: "البخاري", note: "" },
+                { text: "سُبْحَانَ اللَّهِ (33) وَالْحَمْدُ لِلَّهِ (33) وَاللَّهُ أَكْبَرُ (34)", count: 1, source: "متفق عليه", note: "" },
+                { text: "أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ، بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم ﴿اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾", count: 1, source: "البخاري", note: "لن يزال عليك من الله حافظ" }
+            ],
+            waking_up: [
+                { text: "الْحَمْدُ للّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", count: 1, source: "البخاري", note: "" },
+                { text: "لا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلا إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلا حَوْلَ وَلا قُوَّةَ إِلاَّ بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، رَبِّ اغْفِرْ لِي", count: 1, source: "البخاري", note: "" }
+            ],
+            mosque: [
+                { text: "أَعُوذُ بِاللَّهِ الْعَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّحِيمِ. [بِسْمِ اللَّهِ، وَالصَّلَاةُ] [وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ]، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", count: 1, source: "دخول المسجد", note: "" },
+                { text: "بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ", count: 1, source: "الخروج من المسجد", note: "" }
+            ],
+            food: [
+                { text: "بِسْمِ اللهِ", count: 1, source: "قبل الأكل", note: "فإن نسي: بِسْمِ اللهِ فِي أَوَّلِهِ وَآخِرِهِ" },
+                { text: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلا قُوَّةٍ", count: 1, source: "بعد الأكل", note: "" }
+            ],
+            home: [
+                { text: "بِسْمِ اللهِ وَلَجْنَا، وَ بِسْمِ اللهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا", count: 1, source: "دخول المنزل", note: "" },
+                { text: "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلا حَوْلَ وَلا قُوَّةَ إِلاَّ بِاللَّهِ", count: 1, source: "الخروج من المنزل", note: "" }
+            ],
+            travel: [
+                { text: "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ. اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا، وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ", count: 1, source: "مسلم", note: "" },
+                { text: "سُبْحَانَ اللَّهِ", count: 1, source: "عند الصعود", note: "" },
+                { text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", count: 1, source: "عند النزول", note: "" }
+            ]
+        };
+
+        // Sibha Dhikrs
+        const sibhaDhikrs = [
+            "أستغفر الله العظيم",
+            "اللهم صل وسلم على نبينا محمد",
+            "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",
+            "لا إله إلا أنت سبحانك إني كنت من الظالمين",
+            "لا حول ولا قوة إلا بالله",
+            "حسبي الله ونعم الوكيل",
+            "سبحان الله وبحمده",
+            "سبحان الله العظيم",
+            "سبحان الله والحمد لله ولا إله إلا الله والله أكبر"
+        ];
+
+        let currentCategory = [];
+        let currentIndex = 0;
+        let counters = {};
+        let skipTimeout = null;
+        let sibhaCount = 0;
+        let currentSibhaDhikr = sibhaDhikrs[0];
+        
+        const backgrounds = [
+            'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?q=80&w=2070&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1472120435266-53107fd0c44a?q=80&w=2070&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1519681393784-d8e5b5a45742?q=80&w=2070&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1533591380348-14193f1de18f?q=80&w=2070&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=2070&auto=format&fit=crop'
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            setupSwipe();
+            populateDhikrSelector();
+        });
+
+        // Populate Sibha Selector
+        function populateDhikrSelector() {
+            const list = document.querySelector('#dhikr-selector .overflow-y-auto');
+            list.innerHTML = '';
+            sibhaDhikrs.forEach(dhikr => {
+                const item = document.createElement('div');
+                item.className = 'bg-white/10 p-4 rounded-xl text-center text-white font-amiri text-lg cursor-pointer hover:bg-white/20 transition border border-white/5 active:scale-95';
+                item.innerText = dhikr;
+                item.onclick = () => selectSibhaDhikr(dhikr);
+                list.appendChild(item);
+            });
+        }
+
+        function selectSibhaDhikr(dhikr) {
+            currentSibhaDhikr = dhikr;
+            document.getElementById('selected-sibha-dhikr').innerText = dhikr;
+            toggleDhikrSelector();
+            sibhaCount = 0; 
+            document.getElementById('sibha-display').innerText = 0;
+        }
+
+        function toggleDhikrSelector() {
+            const selector = document.getElementById('dhikr-selector');
+            selector.classList.toggle('open');
+        }
+
+        // Navigation
+        function openCategory(categoryKey) {
+            currentCategory = database[categoryKey];
+            currentIndex = 0;
+            counters = {}; 
+            
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('sibha-view').classList.add('hidden');
+            document.getElementById('dhikr-view').classList.remove('hidden');
+            document.getElementById('dhikr-view').classList.add('flex');
+            document.getElementById('back-btn').classList.remove('hidden');
+            
+            const titles = { 
+                'morning': 'أذكار الصباح', 
+                'evening': 'أذكار المساء', 
+                'sleep': 'أذكار النوم', 
+                'waking_up': 'أذكار الاستيقاظ', 
+                'mosque': 'المسجد والصلاة', 
+                'food': 'أذكار الطعام', 
+                'home': 'أذكار المنزل', 
+                'travel': 'أذكار السفر', 
+                'worry': 'الفرج وقضاء الدين',
+                'post_prayer': 'أذكار بعد الصلاة'
+            };
+            
+            document.getElementById('app-subtitle').innerText = titles[categoryKey] || 'الأذكار';
+            document.getElementById('current-cat-name').innerText = titles[categoryKey];
+
+            renderCard();
+        }
+
+        function goHome() {
+            document.getElementById('dhikr-view').classList.add('hidden');
+            document.getElementById('dhikr-view').classList.remove('flex');
+            document.getElementById('sibha-view').classList.add('hidden');
+            document.getElementById('sibha-view').classList.remove('flex');
+            document.getElementById('home-view').classList.remove('hidden');
+            document.getElementById('back-btn').classList.add('hidden');
+            document.getElementById('app-subtitle').innerText = "أذكار الكتاب والسنة";
+            
+            currentCategory = [];
+            currentIndex = 0;
+            clearTimeout(skipTimeout);
+        }
+
+        function renderCard(direction = 'next') {
+            clearTimeout(skipTimeout);
+            const item = currentCategory[currentIndex];
+            const container = document.getElementById('swipe-area');
+            
+            container.classList.remove('slide-in-right', 'slide-in-left');
+            void container.offsetWidth; 
+            
+            // CORRECTED: Right Swipe -> Next (slide-in-right), Left Swipe -> Prev (slide-in-left)
+            // Wait, in RTL: 
+            // - Next content usually enters from the LEFT. 
+            // - But user asked: "Swipe Right for Next". Physically, dragging finger Left -> Right.
+            // Let's ensure the animation matches the gesture.
+            if(direction === 'next') container.classList.add('slide-in-right'); // Enters from right
+            else container.classList.add('slide-in-left'); // Enters from left
+
+            const textElem = document.getElementById('dua-text');
+            textElem.innerText = item.text;
+            
+            if(item.text.length > 250) {
+                textElem.classList.add('long-text');
+                textElem.classList.remove('text-xl', 'md:text-2xl', 'lg:text-3xl');
+            } else {
+                textElem.classList.remove('long-text');
+                textElem.classList.add('text-xl', 'md:text-2xl', 'lg:text-3xl');
+            }
+
+            document.getElementById('dua-source').innerText = item.source ? `📚 ${item.source}` : "";
+            document.getElementById('dua-note').innerText = item.note || "";
+            document.getElementById('card-counter').innerText = `${currentIndex + 1} / ${currentCategory.length}`;
+
+            const currentCount = counters[currentIndex] || 0;
+            const target = item.count;
+            document.getElementById('current-count').innerText = currentCount;
+            document.getElementById('target-count').innerText = target;
+            
+            updateProgressRing(currentCount, target);
+            document.querySelector('#dhikr-view .clean-scroll').scrollTop = 0;
+        }
+
+        function incrementCounter() {
+            const item = currentCategory[currentIndex];
+            const target = item.count;
+            
+            if (!counters[currentIndex]) counters[currentIndex] = 0;
+            
+            if (counters[currentIndex] < target) {
+                counters[currentIndex]++;
+                document.getElementById('current-count').innerText = counters[currentIndex];
+                updateProgressRing(counters[currentIndex], target);
+                
+                if (navigator.vibrate) navigator.vibrate(10);
+
+                if (counters[currentIndex] === target) {
+                    document.getElementById('fingerprint-icon').classList.add('text-green-400');
+                    skipTimeout = setTimeout(() => {
+                        nextDua();
+                    }, 400); 
+                }
+            }
+        }
+
+        function updateProgressRing(current, target) {
+            const circle = document.getElementById('progress-ring');
+            const icon = document.getElementById('fingerprint-icon');
+            const radius = circle.r.baseVal.value;
+            const circumference = radius * 2 * Math.PI;
+            
+            const offset = circumference - (current / target) * circumference;
+            circle.style.strokeDashoffset = offset;
+            
+            if (current >= target) {
+                circle.classList.remove('text-amber-500');
+                circle.classList.add('text-green-500');
+                icon.classList.remove('text-white/30');
+                icon.classList.add('text-green-400');
+            } else {
+                circle.classList.add('text-amber-500');
+                circle.classList.remove('text-green-500');
+                icon.classList.add('text-white/30');
+                icon.classList.remove('text-green-400');
+            }
+        }
+
+        function nextDua() {
+            if (currentIndex < currentCategory.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0; 
+            }
+            renderCard('next');
+        }
+
+        function prevDua() {
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                currentIndex = currentCategory.length - 1;
+            }
+            renderCard('prev');
+        }
+
+        function openSibha() {
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('dhikr-view').classList.add('hidden');
+            document.getElementById('sibha-view').classList.remove('hidden');
+            document.getElementById('sibha-view').classList.add('flex');
+            document.getElementById('back-btn').classList.remove('hidden');
+            document.getElementById('app-subtitle').innerText = "السبحة الإلكترونية";
+        }
+
+        function tapSibha() {
+            sibhaCount++;
+            document.getElementById('sibha-display').innerText = sibhaCount;
+            if (sibhaCount % 100 === 0) { if (navigator.vibrate) navigator.vibrate([200]); } 
+            else { if (navigator.vibrate) navigator.vibrate(15); }
+        }
+
+        function resetSibha() {
+            sibhaCount = 0; 
+            document.getElementById('sibha-display').innerText = 0;
+            if (navigator.vibrate) navigator.vibrate(50);
+        }
+
+        // --- Swipe Logic (Corrected: Right -> Next, Left -> Prev) ---
+        function setupSwipe() {
+            let touchStartX = 0;
+            let touchEndX = 0;
+            const swipeArea = document.getElementById('swipe-area');
+
+            swipeArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, {passive: true});
+
+            swipeArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipeGesture();
+            }, {passive: true});
+
+            function handleSwipeGesture() {
+                const threshold = 50; 
+                // Swipe Right (Move Finger Left -> Right) -> Next
+                if (touchEndX > touchStartX + threshold) {
+                    nextDua();
+                }
+                // Swipe Left (Move Finger Right -> Left) -> Prev
+                if (touchEndX < touchStartX - threshold) {
+                    prevDua();
+                }
+            }
+        }
+
+        function copyCurrentDua() {
+            const text = currentCategory[currentIndex].text;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(showToast);
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById("toast");
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2000);
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch((err) => {
+                    console.log(`Error: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        function changeBackground() {
+            const bgLayer = document.getElementById('bg-layer');
+            const currentBg = bgLayer.style.backgroundImage;
+            let newBg = '';
+            do {
+                const randomIndex = Math.floor(Math.random() * backgrounds.length);
+                newBg = `url('${backgrounds[randomIndex]}')`;
+            } while (newBg === currentBg);
+            
+            bgLayer.style.opacity = 0;
+            setTimeout(() => {
+                bgLayer.style.backgroundImage = newBg;
+                bgLayer.style.opacity = 1;
+            }, 300);
+        }
+    </script>
+</body>
+</html>
