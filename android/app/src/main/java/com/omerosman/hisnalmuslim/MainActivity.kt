@@ -100,7 +100,7 @@ class MainActivity : ComponentActivity() {
         web.saveState(outState)
     }
 
-    fun setImmersive(on: Boolean) = runOnUiThread {
+    fun setSystemBarsHidden(on: Boolean) = runOnUiThread {
         val c = WindowCompat.getInsetsController(window, window.decorView)
         if (on) {
             c.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -134,5 +134,5 @@ class Bridge(private val activity: MainActivity) {
     }
 
     @JavascriptInterface
-    fun setImmersive(on: Boolean) = activity.setImmersive(on)
+    fun setImmersive(on: Boolean) = activity.setSystemBarsHidden(on)
 }
