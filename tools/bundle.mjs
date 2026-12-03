@@ -31,18 +31,26 @@ html = html.replace(/<script src="https:\/\/unpkg\.com\/lucide@latest"><\/script
   '<script src="js/lucide.min.js"></script>\n    <script src="js/bridge.js"></script>');
 html = html.replace("</title>", '</title>\n    <link rel="stylesheet" href="css/fonts.css">\n    <link rel="stylesheet" href="css/app.css">');
 
-// 2) background photos -> local files
+// 2) background photos -> local files (a photo that no longer exists online is dropped)
 const urls = [...new Set(html.match(/https:\/\/images\.unsplash\.com\/[^'")\s]+/g) || [])];
+const local = new Map(); const missing = [];
 for (const [i, u] of urls.entries()) {
-  const local = `img/bg${i + 1}.jpg`;
-  html = html.split(u).join(local);
-  if (download) {
-    const small = u.replace(/w=\d+/, "w=1280").replace(/q=\d+/, "q=72");
-    const res = await fetch(small);
-    if (!res.ok) throw new Error(`bundle: ${res.status} for ${small}`);
-    fs.writeFileSync(path.join(out, local), Buffer.from(await res.arrayBuffer()));
-  }
+  const file = `img/bg${i + 1}.jpg`;
+  if (!download) { local.set(u, file); continue; }
+  const small = u.replace(/w=\d+/, "w=1280").replace(/q=\d+/, "q=72");
+  const res = await fetch(small);
+  if (!res.ok) { console.warn(`bundle: photo gone (${res.status}), skipped: ${u}`); missing.push(u); continue; }
+  fs.writeFileSync(path.join(out, file), Buffer.from(await res.arrayBuffer()));
+  local.set(u, file);
 }
+if (download && local.size === 0) throw new Error("bundle: no background photo could be downloaded");
+const first = [...local.values()][0];
+for (const u of missing) {
+  html = html.replace(new RegExp("\\s*'" + u.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + "',?", "g"), "");
+  html = html.split(u).join(first);
+}
+html = html.replace(/,(\s*)\]/g, "$1]");
+for (const [u, f] of local) html = html.split(u).join(f);
 if (!download) console.log(`(skipped downloading ${urls.length} background photos)`);
 if (/https?:\/\/(?!www\.w3\.org)/.test(html.replace(/xmlns="[^"]*"/g, ""))) {
   console.warn("bundle: online links left:", html.match(/https?:\/\/[^'"\s)]+/g));
