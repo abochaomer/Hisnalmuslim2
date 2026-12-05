@@ -1,9 +1,11 @@
 name: Publish APK from dist
 
-# Pushing a tag like v1.0.0 publishes dist/HisnAlMuslim.apk as a GitHub release.
+# Changing dist/HisnAlMuslim.apk (and dist/VERSION) publishes it as a GitHub release v<VERSION>.
 on:
   push:
-    tags: [ 'v*' ]
+    branches: [ main ]
+    paths: [ 'dist/**' ]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -18,9 +20,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test -f dist/HisnAlMuslim.apk || { echo "no dist/HisnAlMuslim.apk"; exit 1; }
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && exit 0
-          gh release create "$GITHUB_REF_NAME" dist/HisnAlMuslim.apk \
-            --title "حصن المسلم $GITHUB_REF_NAME" \
+          TAG="v$(tr -d '[:space:]' < dist/VERSION)"
+          gh release view "$TAG" >/dev/null 2>&1 && { echo "$TAG already published"; exit 0; }
+          gh release create "$TAG" dist/HisnAlMuslim.apk --target "$GITHUB_SHA" \
+            --title "حصن المسلم $TAG" \
             --notes "حصن المسلم للأندرويد: أذكار الصباح والمساء وأذكار اليوم والليلة، سبحة إلكترونية، وتذكير بأذكار الصباح والمساء. مجاني وبدون إعلانات.
 
           Hisn Al-Muslim for Android: daily adhkar, an electronic tasbih, and morning and evening reminders. Free, no ads."
